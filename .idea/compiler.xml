@@ -7,7 +7,11 @@
         <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
         <outputRelativeToContentRoot value="true" />
         <module name="colecciones_y_archivos" />
+        <module name="Fabrica_de_Pastas" />
       </profile>
     </annotationProcessing>
+    <bytecodeTargetLevel>
+      <module name="colecciones_y_archivos" target="26" />
+    </bytecodeTargetLevel>
   </component>
 </project>
