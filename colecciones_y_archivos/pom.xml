@@ -5,7 +5,7 @@
     <modelVersion>4.0.0</modelVersion>
 
     <groupId>org.example</groupId>
-    <artifactId>colecciones_y_archivos</artifactId>
+    <artifactId>Fabrica_de_Pastas</artifactId>
     <version>1.0-SNAPSHOT</version>
 
     <properties>
