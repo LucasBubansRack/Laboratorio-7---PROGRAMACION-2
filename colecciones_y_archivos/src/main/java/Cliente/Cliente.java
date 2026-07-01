@@ -1,5 +1,9 @@
 package Cliente;
 
+import Pedido.Pedido;
+
+import java.util.ArrayList;
+
 public class Cliente {
 
     private String nombre;
@@ -7,6 +11,8 @@ public class Cliente {
     private String mail;
     private String telefono;
     private String direccion;
+
+    ArrayList<Pedido> pedido = new ArrayList<>();
 
     public Cliente() {
     }

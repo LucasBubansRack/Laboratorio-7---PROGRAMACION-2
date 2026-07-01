@@ -11,6 +11,7 @@ public class Pedido {
     private Cliente cliente;
     private MedioVenta medio;
     private ArrayList<ItemPedido> items;
+    private int numeroDePedido;
 
     public Pedido() {
     }
@@ -42,6 +43,10 @@ public class Pedido {
 
     public void setItems(ArrayList<ItemPedido> items) {
         this.items = items;
+    }
+
+    public void setNumeroDePedido(int numeroDePedido) {
+        this.numeroDePedido = numeroDePedido;
     }
 
     public void agregarItem(ItemPedido item){

@@ -1,61 +1,44 @@
 package Main;
 
 import Cliente.Cliente;
+import GestorPedidos.AdministrarPedido;
 import ItemPedido.ItemPedido;
 import MedioVenta.MedioVenta;
 import Pedido.Pedido;
 import PedidoInvalido.PedidoInvalidoException;
 import TipoPasta.TipoPasta;
 import TipoPastaInfo.TipoPastaInfo;
+
+import javax.swing.*;
+import java.sql.SQLOutput;
+import java.util.ArrayList;
 import java.util.Scanner;
 import java.util.InputMismatchException;
+import javax.swing.JOptionPane;
 
 public class Main {
     public static void main(String[] args) {
 
         Scanner sc = new Scanner(System.in);
+        ArrayList<AdministrarPedido> pedidos = new ArrayList<>();
 
         try {
 
             // CARGO LOS PRECIOS DE LOS PRODUCTOS
-            System.out.println("=== CONFIGURACION DE PRECIOS ===");
+            JOptionPane.showMessageDialog(null,"CARGA DE PRECIOS");
+            double precioFideos = Double.parseDouble(JOptionPane.showInputDialog("Precio Fideos al huevo ($/kg): "));
+            double precioRavioles = Double.parseDouble(JOptionPane.showInputDialog("Precio Ravioles ($/caja): "));
+            double precioNoquis = Double.parseDouble(JOptionPane.showInputDialog("Precio Ñoquis ($/kg): "));
+            double precioAgnolotis = Double.parseDouble(JOptionPane.showInputDialog("Precio Agnolotis ($/caja): "));
 
-            double precioFideos;
-            double precioRavioles;
-            double precioNoquis;
-            double precioAgnolotis;
-
-            System.out.print("Precio Fideos al huevo ($/kg): ");
-            precioFideos = sc.nextDouble();
-
-            System.out.print("Precio Ravioles ($/caja): ");
-            precioRavioles = sc.nextDouble();
-
-            System.out.print("Precio Ñoquis ($/kg): ");
-            precioNoquis = sc.nextDouble();
-
-            System.out.print("Precio Agnolotis ($/caja): ");
-            precioAgnolotis = sc.nextDouble();
-
-            sc.nextLine();
 
             // CARGO LOS DATOS DEL CLIENTE
-            System.out.println("\n=== DATOS DEL CLIENTE ===");
-
-            System.out.print("Nombre: ");
-            String nombre = sc.nextLine();
-
-            System.out.print("Apellido: ");
-            String apellido = sc.nextLine();
-
-            System.out.print("Mail: ");
-            String mail = sc.nextLine();
-
-            System.out.print("Telefono: ");
-            String telefono = sc.nextLine();
-
-            System.out.print("Direccion: ");
-            String direccion = sc.nextLine();
+            JOptionPane.showInputDialog("=== DATOS DEL CLIENTE ===");
+            String nombre = JOptionPane.showInputDialog("Nombre: ");
+            String apellido = JOptionPane.showInputDialog("Apellido: ");
+            String mail = JOptionPane.showInputDialog("Mail: ");
+            String telefono = JOptionPane.showInputDialog("Telefono: ");
+            String direccion = JOptionPane.showInputDialog("Direccion: ");
 
             Cliente cliente = new Cliente(
                     nombre,
@@ -66,12 +49,10 @@ public class Main {
             );
 
             // MEDIO DE VENTA
-            System.out.println("\n=== MEDIO DE VENTA ===");
-            System.out.println("1- Telefono");
-            System.out.println("2- Web");
-            System.out.println("3- Redes Sociales");
-
-            int opcion = sc.nextInt();
+            JOptionPane.showMessageDialog(null,"=== MEDIO DE VENTA ===");
+            int opcion = Integer.parseInt(JOptionPane.showInputDialog("1- Telefono" + "\n2- Web" + "\n3- Redes Sociales")) ;
+            //JOptionPane.showInputDialog();
+            //JOptionPane.showInputDialog();
 
             MedioVenta medio;
 
@@ -94,14 +75,8 @@ public class Main {
             // ITEMS DEL PEDIDO
             char continuar;
             do {
-
-                System.out.println("\n=== TIPO DE PASTA ===");
-                System.out.println("1- Fideos al huevo");
-                System.out.println("2- Ravioles");
-                System.out.println("3- Ñoquis");
-                System.out.println("4- Agnolotis");
-
-                int tipo = sc.nextInt();
+                int tipo = Integer.parseInt(JOptionPane.showInputDialog("TIPO DE PASTA:" + "\n1- Fideos al huevo" +
+                        "\n2- Ravioles" + "\n3- Ñoquis" + "\n4- Agnolotis"));
 
                 TipoPastaInfo pastaInfo;
                 double cantidad;
@@ -109,9 +84,7 @@ public class Main {
                 switch (tipo) {
 
                     case 1:
-
-                        System.out.print("Kg de fideos: ");
-                        cantidad = sc.nextDouble();
+                        cantidad = Double.parseDouble(JOptionPane.showInputDialog("Kg de fideos: "));
 
                         pastaInfo = new TipoPastaInfo(
                                 TipoPasta.FIDEOS_AL_HUEVO,
@@ -125,9 +98,7 @@ public class Main {
                         break;
 
                     case 2:
-
-                        System.out.print("Cantidad de cajas: ");
-                        cantidad = sc.nextDouble();
+                        cantidad = Double.parseDouble(JOptionPane.showInputDialog("Cantidad de cajas: "));
 
                         pastaInfo = new TipoPastaInfo(
                                 TipoPasta.RAVIOLES,
@@ -141,9 +112,7 @@ public class Main {
                         break;
 
                     case 3:
-
-                        System.out.print("Kg de ñoquis: ");
-                        cantidad = sc.nextDouble();
+                        cantidad = Double.parseDouble(JOptionPane.showInputDialog("Kg de ñoquis: "));
 
                         pastaInfo = new TipoPastaInfo(
                                 TipoPasta.ÑOQUIS,
@@ -157,9 +126,7 @@ public class Main {
                         break;
 
                     case 4:
-
-                        System.out.print("Cantidad de cajas: ");
-                        cantidad = sc.nextDouble();
+                        cantidad = Double.parseDouble(JOptionPane.showInputDialog("Cantidad de cajas: "));
 
                         pastaInfo = new TipoPastaInfo(
                                 TipoPasta.AGNOLOTIS,
@@ -173,13 +140,9 @@ public class Main {
                         break;
 
                     default:
-                        throw new IllegalArgumentException(
-                                "Tipo de pasta inexistente."
-                        );
+                        throw new IllegalArgumentException("Tipo de pasta inexistente.");
                 }
-
-                System.out.print("\nAgregar otro item? (S/N): ");
-                continuar = sc.next().toUpperCase().charAt(0);
+                continuar = JOptionPane.showInputDialog("Agregar otro item? (S/N): ").charAt(0);
 
             } while (continuar == 'S');
 

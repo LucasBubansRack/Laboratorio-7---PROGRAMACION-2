@@ -11,7 +11,7 @@
       </profile>
     </annotationProcessing>
     <bytecodeTargetLevel>
-      <module name="colecciones_y_archivos" target="26" />
+      <module name="colecciones_y_archivos" target="21" />
     </bytecodeTargetLevel>
   </component>
 </project>
