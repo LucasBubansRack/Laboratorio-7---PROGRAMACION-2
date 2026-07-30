@@ -3,11 +3,14 @@ package Pedido;
 import Cliente.Cliente;
 import ItemPedido.ItemPedido;
 import MedioVenta.MedioVenta;
-import PedidoInvalido.PedidoInvalidoException;
 
+import java.io.Serializable;
 import java.util.ArrayList;
 
-public class Pedido {
+public class Pedido implements Serializable {
+    private static final long serialVersionUID = 1L;
+
+    private int numeroPedido;
     private Cliente cliente;
     private MedioVenta medio;
     private ArrayList<ItemPedido> items = new ArrayList<>();
@@ -15,9 +18,21 @@ public class Pedido {
     public Pedido() {
     }
 
-    public Pedido(Cliente cliente, MedioVenta medio) {
+    public Pedido(int numeroPedido, Cliente cliente, MedioVenta medio) {
+        setNumeroPedido(numeroPedido);
         setCliente(cliente);
         setMedio(medio);
+    }
+
+    public int getNumeroPedido() {
+        return numeroPedido;
+    }
+
+    public void setNumeroPedido(int numeroPedido) {
+        if (numeroPedido <= 0) {
+            throw new IllegalArgumentException("El número de pedido debe ser mayor a 0.");
+        }
+        this.numeroPedido = numeroPedido;
     }
 
     public Cliente getCliente() {
@@ -71,7 +86,7 @@ public class Pedido {
     }
 
     public void mostrarResumen() {
-        System.out.println("===== RESUMEN PEDIDO =====");
+        System.out.println("===== PEDIDO N° " + numeroPedido + " =====");
         System.out.println("Cliente: " + cliente.getNombre() + " " + cliente.getApellido());
         System.out.println("Mail: " + cliente.getMail());
         System.out.println("Teléfono: " + cliente.getTelefono());
@@ -85,7 +100,6 @@ public class Pedido {
                     + " | Subtotal: $" + item.calcularSubtotal());
         }
         System.out.printf("TOTAL: $%.2f\n", calcularTotal());
-        System.out.println("==========================");
+        System.out.println("===============================");
     }
-
 }
