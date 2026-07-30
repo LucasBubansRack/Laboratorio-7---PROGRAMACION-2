@@ -1,9 +1,5 @@
 package Cliente;
 
-import Pedido.Pedido;
-
-import java.util.ArrayList;
-
 public class Cliente {
 
     private String nombre;
@@ -12,19 +8,15 @@ public class Cliente {
     private String telefono;
     private String direccion;
 
-    ArrayList<Pedido> pedido = new ArrayList<>();
-
     public Cliente() {
     }
 
     public Cliente(String nombre, String apellido, String mail, String telefono, String direccion) {
-        this.nombre = nombre;
-        this.apellido = apellido;
-        this.mail = mail;
-        this.telefono = telefono;
-        this.direccion = direccion;
-
-        validarDatos();
+        setNombre(nombre);
+        setApellido(apellido);
+        setMail(mail);
+        setTelefono(telefono);
+        setDireccion(direccion);
     }
 
     public String getNombre() {
@@ -32,6 +24,12 @@ public class Cliente {
     }
 
     public void setNombre(String nombre) {
+        if (nombre == null || nombre.trim().isEmpty()) {
+            throw new IllegalArgumentException("El nombre no puede estar vacío.");
+        }
+        if (nombre.matches(".*\\d.*")) {
+            throw new IllegalArgumentException("El nombre no puede contener números.");
+        }
         this.nombre = nombre;
     }
 
@@ -40,6 +38,12 @@ public class Cliente {
     }
 
     public void setApellido(String apellido) {
+        if (apellido == null || apellido.trim().isEmpty()) {
+            throw new IllegalArgumentException("El apellido no puede estar vacío.");
+        }
+        if (apellido.matches(".*\\d.*")) {
+            throw new IllegalArgumentException("El apellido no puede contener números.");
+        }
         this.apellido = apellido;
     }
 
@@ -65,18 +69,5 @@ public class Cliente {
 
     public void setDireccion(String direccion) {
         this.direccion = direccion;
-    }
-
-    public void validarDatos(){
-        if (nombre == null || nombre.trim().isEmpty()){
-            throw new IllegalArgumentException("El nombre no puede estar vacío");
-        } else if (nombre.matches(".*\\d.*")) {
-            throw new IllegalArgumentException("El nombre no puede contener números");
-        }
-        if (apellido == null || apellido.trim().isEmpty()){
-            throw new IllegalArgumentException("El apellido no puede estar vacío");
-        } else if (apellido.matches(".*\\d.*")) {
-            throw new IllegalArgumentException("El apellido no puede contener números");
-        }
     }
 }

@@ -10,8 +10,8 @@ public class TipoPastaInfo {
     }
 
     public TipoPastaInfo(TipoPasta tipo, double precio) {
-        this.tipo = tipo;
-        this.precio = precio;
+        setTipo(tipo);
+        setPrecio(precio);
     }
 
     public TipoPasta getTipo() {
@@ -19,6 +19,9 @@ public class TipoPastaInfo {
     }
 
     public void setTipo(TipoPasta tipo) {
+        if (tipo == null) {
+            throw new IllegalArgumentException("El tipo de pasta no puede ser nulo.");
+        }
         this.tipo = tipo;
     }
 
@@ -27,6 +30,9 @@ public class TipoPastaInfo {
     }
 
     public void setPrecio(double precio) {
+        if (precio < 0) {
+            throw new IllegalArgumentException("El precio no puede ser negativo.");
+        }
         this.precio = precio;
     }
 }

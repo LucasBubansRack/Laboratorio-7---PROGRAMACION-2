@@ -10,15 +10,14 @@ import java.util.ArrayList;
 public class Pedido {
     private Cliente cliente;
     private MedioVenta medio;
-    private ArrayList<ItemPedido> items;
-    private int numeroDePedido;
+    private ArrayList<ItemPedido> items = new ArrayList<>();
 
     public Pedido() {
     }
 
     public Pedido(Cliente cliente, MedioVenta medio) {
-        this.cliente = cliente;
-        this.medio = medio;
+        setCliente(cliente);
+        setMedio(medio);
     }
 
     public Cliente getCliente() {
@@ -26,6 +25,9 @@ public class Pedido {
     }
 
     public void setCliente(Cliente cliente) {
+        if (cliente == null) {
+            throw new IllegalArgumentException("El cliente no puede ser nulo.");
+        }
         this.cliente = cliente;
     }
 
@@ -34,6 +36,9 @@ public class Pedido {
     }
 
     public void setMedio(MedioVenta medio) {
+        if (medio == null) {
+            throw new IllegalArgumentException("El medio de venta no puede ser nulo.");
+        }
         this.medio = medio;
     }
 
@@ -42,37 +47,30 @@ public class Pedido {
     }
 
     public void setItems(ArrayList<ItemPedido> items) {
+        if (items == null) {
+            throw new IllegalArgumentException("La lista de ítems no puede ser nula.");
+        }
         this.items = items;
     }
 
-    public void setNumeroDePedido(int numeroDePedido) {
-        this.numeroDePedido = numeroDePedido;
-    }
-
-    public void agregarItem(ItemPedido item){
-        if (item == null){
-            throw new IllegalArgumentException("El item no puede ser nulo");
-        }
-        if (this.items == null){
-            this.items = new ArrayList<>();
+    public void agregarItem(ItemPedido item) {
+        if (item == null) {
+            throw new IllegalArgumentException("El ítem no puede ser nulo.");
         }
         this.items.add(item);
     }
 
-    public double calcularTotal() throws PedidoInvalidoException {
+    public double calcularTotal() {
         double total = 0.0;
-        if (items != null){
-            for (ItemPedido item : items){
-                if (item != null){
-                    total += item.calcularSubtotal();
-                }
+        for (ItemPedido item : items) {
+            if (item != null) {
+                total += item.calcularSubtotal();
             }
         }
         return total;
     }
 
-    public void mostrarResumen() throws PedidoInvalidoException {
-        double total = calcularTotal();
+    public void mostrarResumen() {
         System.out.println("===== RESUMEN PEDIDO =====");
         System.out.println("Cliente: " + cliente.getNombre() + " " + cliente.getApellido());
         System.out.println("Mail: " + cliente.getMail());
@@ -82,11 +80,11 @@ public class Pedido {
         System.out.println("Items: ");
         for (ItemPedido item : items) {
             System.out.println(" - " + item.getPasta().getTipo()
-                    + " | cantidad = " + item.getCantidad()
-                    + " | precio = " + item.getPasta().getPrecio()
-                    + " | subtotal = " + item.calcularSubtotal());
+                    + " | Cantidad/Peso: " + item.getCantidad()
+                    + " | Precio unitario: $" + item.getPasta().getPrecio()
+                    + " | Subtotal: $" + item.calcularSubtotal());
         }
-        System.out.println("TOTAL: " + total);
+        System.out.printf("TOTAL: $%.2f\n", calcularTotal());
         System.out.println("==========================");
     }
 
