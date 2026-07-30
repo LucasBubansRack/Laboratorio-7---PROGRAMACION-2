@@ -4,7 +4,9 @@ import PedidoInvalido.PedidoInvalidoException;
 import TipoPasta.TipoPasta;
 import TipoPastaInfo.TipoPastaInfo;
 
-public class ItemPedido {
+public class ItemPedido implements java.io.Serializable {
+    private static final long serialVersionUID = 1L;
+
     private TipoPastaInfo pasta;
     private double cantidad;
 

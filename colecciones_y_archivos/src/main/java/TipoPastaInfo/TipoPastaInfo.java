@@ -2,7 +2,9 @@ package TipoPastaInfo;
 
 import TipoPasta.TipoPasta;
 
-public class TipoPastaInfo {
+public class TipoPastaInfo implements java.io.Serializable {
+    private static final long serialVersionUID = 1L;
+
     private TipoPasta tipo;
     private double precio;
 

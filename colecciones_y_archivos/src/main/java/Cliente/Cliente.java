@@ -1,6 +1,7 @@
 package Cliente;
 
-public class Cliente {
+public class Cliente implements java.io.Serializable {
+    private static final long serialVersionUID = 1L;
 
     private String nombre;
     private String apellido;
